@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Libreria Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar-container"></div>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-2">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                <li class="breadcrumb-item active">Mi Perfil</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- Sidebar perfil -->
+            <div class="col-lg-3 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <div class="avatar-circle mb-3">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h6 id="nombreUsuario">Cargando...</h6>
+                            <p class="text-muted small" id="emailUsuario">cargando...</p>
+                        </div>
+                        
+                        <ul class="nav flex-column">
+                            <li class="nav-item mb-2">
+                                <a class="nav-link active" href="profile.html">
+                                    <i class="fas fa-user-circle me-2"></i>Mi Perfil
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link" href="../pedidos/listar.html">
+                                    <i class="fas fa-shopping-bag me-2"></i>Mis Pedidos
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link" href="#">
+                                    <i class="fas fa-heart me-2"></i>Mis Favoritos
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link" href="#">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Mis Direcciones
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" id="logoutSidebar">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <div class="col-lg-9">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">
+                            <i class="fas fa-user-circle me-2"></i>Información Personal
+                        </h4>
+                        
+                        <!-- Pestañas -->
+                        <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button">
+                                    <i class="fas fa-user me-2"></i>Información
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button">
+                                    <i class="fas fa-lock me-2"></i>Seguridad
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications" type="button">
+                                    <i class="fas fa-bell me-2"></i>Notificaciones
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <!-- Contenido de pestañas -->
+                        <div class="tab-content" id="profileTabsContent">
+                            <!-- Información personal -->
+                            <div class="tab-pane fade show active" id="info" role="tabpanel">
+                                <form id="profileForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="profileNombre" class="form-label">Nombre completo *</label>
+                                            <input type="text" class="form-control" id="profileNombre" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="profileEmail" class="form-label">Email *</label>
+                                            <input type="email" class="form-control" id="profileEmail" required readonly>
+                                            <div class="form-text">El email no se puede cambiar</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="profileTelefono" class="form-label">Teléfono</label>
+                                            <input type="tel" class="form-control" id="profileTelefono">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="profileFechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+                                            <input type="date" class="form-control" id="profileFechaNacimiento">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="profileDireccion" class="form-label">Dirección</label>
+                                        <textarea class="form-control" id="profileDireccion" rows="3"></textarea>
+                                    </div>
+                                    
+                                    <div id="profileMessageContainer"></div>
+                                    
+                                    <button type="submit" class="btn btn-primary" id="guardarPerfilBtn">
+                                        <span id="guardarPerfilText">Guardar Cambios</span>
+                                        <span id="guardarPerfilSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Seguridad -->
+                            <div class="tab-pane fade" id="security" role="tabpanel">
+                                <form id="securityForm">
+                                    <div class="mb-4">
+                                        <h6 class="mb-3">Cambiar Contraseña</h6>
+                                        <div class="mb-3">
+                                            <label for="currentPassword" class="form-label">Contraseña Actual *</label>
+                                            <input type="password" class="form-control" id="currentPassword" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="newPassword" class="form-label">Nueva Contraseña *</label>
+                                            <input type="password" class="form-control" id="newPassword" required minlength="6">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="confirmPassword" class="form-label">Confirmar Nueva Contraseña *</label>
+                                            <input type="password" class="form-control" id="confirmPassword" required minlength="6">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary" id="cambiarPasswordBtn">
+                                            <span id="cambiarPasswordText">Cambiar Contraseña</span>
+                                            <span id="cambiarPasswordSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                                        </button>
+                                    </div>
+                                    
+                                    <hr class="my-4">
+                                    
+                                    <div class="mb-3">
+                                        <h6 class="mb-3">Sesiones Activas</h6>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Esta sesión está activa desde ${new Date().toLocaleDateString()}
+                                        </div>
+                                        <button type="button" class="btn btn-outline-danger" onclick="cerrarOtrasSesiones()">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Cerrar Otras Sesiones
+                                        </button>
+                                    </div>
+                                    
+                                    <div id="securityMessageContainer"></div>
+                                </form>
+                            </div>
+                            
+                            <!-- Notificaciones -->
+                            <div class="tab-pane fade" id="notifications" role="tabpanel">
+                                <h6 class="mb-4">Preferencias de Notificación</h6>
+                                
+                                <form id="notificationsForm">
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyEmail" checked>
+                                            <label class="form-check-label" for="notifyEmail">
+                                                Notificaciones por Email
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyOrders" checked>
+                                            <label class="form-check-label" for="notifyOrders">
+                                                Actualizaciones de pedidos
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyPromotions" checked>
+                                            <label class="form-check-label" for="notifyPromotions">
+                                                Promociones y ofertas
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="notifyNewsletter">
+                                            <label class="form-check-label" for="notifyNewsletter">
+                                                Newsletter mensual
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary" id="guardarNotificacionesBtn">
+                                        <span id="guardarNotificacionesText">Guardar Preferencias</span>
+                                        <span id="guardarNotificacionesSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        const API_BASE_URL = 'http://localhost/Integral/backend';
+        let usuario = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarNavbar();
+            cargarFooter();
+            verificarAutenticacionPerfil();
+            cargarDatosUsuario();
+            setupEventListeners();
+        });
+
+        async function cargarNavbar() {
+            await cargarComponente('navbar-container', '../views/layout/navbar.html');
+        }
+
+        async function cargarFooter() {
+            await cargarComponente('footer-container', '../views/layout/footer.html');
+        }
+
+        function verificarAutenticacionPerfil() {
+            usuario = verificarAutenticacion();
+            if (!usuario) {
+                window.location.href = '../auth/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+            }
+        }
+
+        function cargarDatosUsuario() {
+            if (usuario) {
+                document.getElementById('nombreUsuario').textContent = usuario.nombre;
+                document.getElementById('emailUsuario').textContent = usuario.email;
+                
+                // Llenar formulario
+                document.getElementById('profileNombre').value = usuario.nombre || '';
+                document.getElementById('profileEmail').value = usuario.email || '';
+                document.getElementById('profileTelefono').value = usuario.telefono || '';
+                document.getElementById('profileDireccion').value = usuario.direccion || '';
+            }
+            
+            // Logout sidebar
+            document.getElementById('logoutSidebar')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+        }
+
+        function setupEventListeners() {
+            // Guardar perfil
+            document.getElementById('profileForm')?.addEventListener('submit', guardarPerfil);
+            
+            // Cambiar contraseña
+            document.getElementById('securityForm')?.addEventListener('submit', cambiarPassword);
+            
+            // Guardar notificaciones
+            document.getElementById('notificationsForm')?.addEventListener('submit', guardarNotificaciones);
+        }
+
+        async function guardarPerfil(e) {
+            e.preventDefault();
+            
+            const datos = {
+                nombre: document.getElementById('profileNombre').value.trim(),
+                telefono: document.getElementById('profileTelefono').value.trim() || null,
+                direccion: document.getElementById('profileDireccion').value.trim() || null
+            };
+            
+            const fechaNacimiento = document.getElementById('profileFechaNacimiento').value;
+            if (fechaNacimiento) {
+                datos.fecha_nacimiento = fechaNacimiento;
+            }
+            
+            const btn = document.getElementById('guardarPerfilBtn');
+            const text = document.getElementById('guardarPerfilText');
+            const spinner = document.getElementById('guardarPerfilSpinner');
+            
+            btn.disabled = true;
+            text.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/api/usuario/perfil`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(datos)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Actualizar datos en localStorage
+                    const userData = JSON.parse(localStorage.getItem('user_data'));
+                    userData.nombre = datos.nombre;
+                    localStorage.setItem('user_data', JSON.stringify(userData));
+                    
+                    // Actualizar UI
+                    document.getElementById('nombreUsuario').textContent = datos.nombre;
+                    
+                    mostrarAlerta('Perfil actualizado exitosamente', 'success');
+                } else {
+                    throw new Error(data.error || 'Error al actualizar perfil');
+                }
+            } catch (error) {
+                mostrarAlerta(error.message || 'Error de conexión', 'danger');
+            } finally {
+                btn.disabled = false;
+                text.classList.remove('d-none');
+                spinner.classList.add('d-none');
+            }
+        }
+
+        async function cambiarPassword(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (newPassword !== confirmPassword) {
+                mostrarAlerta('Las contraseñas no coinciden', 'warning');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                mostrarAlerta('La contraseña debe tener al menos 6 caracteres', 'warning');
+                return;
+            }
+            
+            const btn = document.getElementById('cambiarPasswordBtn');
+            const text = document.getElementById('cambiarPasswordText');
+            const spinner = document.getElementById('cambiarPasswordSpinner');
+            
+            btn.disabled = true;
+            text.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/api/usuario/cambiar-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('Contraseña cambiada exitosamente', 'success');
+                    document.getElementById('securityForm').reset();
+                } else {
+                    throw new Error(data.error || 'Error al cambiar contraseña');
+                }
+            } catch (error) {
+                mostrarAlerta(error.message || 'Error de conexión', 'danger');
+            } finally {
+                btn.disabled = false;
+                text.classList.remove('d-none');
+                spinner.classList.add('d-none');
+            }
+        }
+
+        function cerrarOtrasSesiones() {
+            if (confirm('¿Estás seguro de cerrar todas las demás sesiones?')) {
+                // Simular cierre de otras sesiones
+                mostrarAlerta('Otras sesiones cerradas', 'info');
+            }
+        }
+
+        async function guardarNotificaciones(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('guardarNotificacionesBtn');
+            const text = document.getElementById('guardarNotificacionesText');
+            const spinner = document.getElementById('guardarNotificacionesSpinner');
+            
+            btn.disabled = true;
+            text.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            
+            try {
+                // Simular guardado
+                setTimeout(() => {
+                    mostrarAlerta('Preferencias guardadas', 'success');
+                    btn.disabled = false;
+                    text.classList.remove('d-none');
+                    spinner.classList.add('d-none');
+                }, 1000);
+            } catch (error) {
+                mostrarAlerta('Error al guardar preferencias', 'danger');
+                btn.disabled = false;
+                text.classList.remove('d-none');
+                spinner.classList.add('d-none');
+            }
+        }
+    </script>
+    
+    <style>
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: #6c757d;
+        }
+        
+        .nav-link.active {
+            background-color: rgba(13, 110, 253, 0.1);
+            border-color: #dee2e6 #dee2e6 #fff;
+        }
+    </style>
+</body>
+</html>
+

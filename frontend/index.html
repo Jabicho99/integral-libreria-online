@@ -1,0 +1,832 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreria Online - Tu tienda de libros favorita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/logo.png">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-book me-2"></i>
+                <span class="fw-bold">Libreria Online</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="views/productos/listar.html">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categorias">Categorías</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ofertas">Ofertas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">Nosotros</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <!-- Barra de búsqueda -->
+                    <div class="input-group me-3 d-none d-md-flex" style="width: 300px;">
+                        <input type="text" class="form-control" placeholder="Buscar libros..." id="searchInput">
+                        <button class="btn btn-light" type="button" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Carrito -->
+                    <a href="views/carrito/ver.html" class="btn btn-outline-light me-2 position-relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCounter">
+                            0
+                        </span>
+                    </a>
+                    
+                    <!-- Usuario -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i>
+                            <span id="userName">Mi cuenta</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li id="authLinks">
+                                <a class="dropdown-item" href="views/auth/login.html">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Iniciar sesión
+                                </a>
+                                <a class="dropdown-item" href="views/auth/register.html">
+                                    <i class="fas fa-user-plus me-2"></i>Registrarse
+                                </a>
+                            </li>
+                            <li id="userLinks" class="d-none">
+                                <a class="dropdown-item" href="views/profile.html">
+                                    <i class="fas fa-user-circle me-2"></i>Mi perfil
+                                </a>
+                                <a class="dropdown-item" href="views/pedidos.html">
+                                    <i class="fas fa-shopping-bag me-2"></i>Mis pedidos
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+                                </a>
+                            </li>
+                            <li id="adminLinks" class="d-none">
+                                <div class="dropdown-divider"></div>
+                                <h6 class="dropdown-header">Administración</h6>
+                                <a class="dropdown-item" href="views/productos/administrar.html">
+                                    <i class="fas fa-box me-2"></i>Productos
+                                </a>
+                                <a class="dropdown-item" href="views/pedidos/admin.html">
+                                    <i class="fas fa-clipboard-list me-2"></i>Pedidos
+                                </a>
+                                <a class="dropdown-item" href="views/usuarios/admin.html">
+                                    <i class="fas fa-users me-2"></i>Usuarios
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-3">Descubre el mundo a través de los libros</h1>
+                    <p class="lead mb-4">Encuentra los mejores títulos, desde clásicos literarios hasta las últimas novedades. Tu próxima gran lectura te espera aquí.</p>
+                    <div class="d-flex gap-3">
+                        <a href="views/productos/listar.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-book-open me-2"></i>Explorar catálogo
+                        </a>
+                        <a href="#ofertas" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-tag me-2"></i>Ver ofertas
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/images/hero-books.png" alt="Libros" class="img-fluid rounded shadow" id="heroImage">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías -->
+    <section id="categorias" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Explora por categorías</h2>
+            <div class="row g-4" id="categoriesGrid">
+                <!-- Las categorías se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos destacados -->
+    <section id="destacados" class="py-5 bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="mb-0">Libros destacados</h2>
+                <a href="views/productos/listar.html" class="btn btn-outline-primary">
+                    Ver todos <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+            <div class="row g-4" id="featuredProducts">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ofertas -->
+    <section id="ofertas" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">
+                <i class="fas fa-tag text-danger me-2"></i>Ofertas especiales
+            </h2>
+            <div class="row g-4" id="offersGrid">
+                <!-- Las ofertas se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Lo que dicen nuestros lectores</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">María González</h5>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">"Excelente selección de libros y entregas muy rápidas. Siempre encuentro lo que busco."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Carlos López</h5>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">"La mejor librería online. Los precios son competitivos y la atención al cliente es excepcional."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Ana Martínez</h5>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">"Compré toda la colección de Harry Potter para mi hijo. Llegaron perfectamente empacados."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Sobre Libreria Online</h2>
+                    <p class="lead">Somos más que una tienda de libros, somos una comunidad de lectores apasionados.</p>
+                    <p>Desde 2020, nos dedicamos a llevar la mejor literatura a todos los rincones del país. Contamos con una selección cuidadosamente curada de más de 10,000 títulos en diversas categorías.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-shipping-fast fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Envío gratis</h5>
+                                    <small>En pedidos mayores a S/. 100</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-headset fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Soporte 24/7</h5>
+                                    <small>Atención personalizada</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-shield-alt fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Pago seguro</h5>
+                                    <small>Protegemos tus datos</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-undo fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Devoluciones</h5>
+                                    <small>Hasta 30 días</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/images/about-us.png" alt="Nosotros" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-3">
+                        <i class="fas fa-book me-2"></i>Libreria Online
+                    </h4>
+                    <p>Tu destino literario favorito. Ofrecemos los mejores libros con entregas rápidas y seguras.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Enlaces rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Inicio</a></li>
+                        <li><a href="views/productos/listar.html" class="text-white-50 text-decoration-none">Catálogo</a></li>
+                        <li><a href="#categorias" class="text-white-50 text-decoration-none">Categorías</a></li>
+                        <li><a href="#ofertas" class="text-white-50 text-decoration-none">Ofertas</a></li>
+                        <li><a href="#nosotros" class="text-white-50 text-decoration-none">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Mi cuenta</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="views/auth/login.html" class="text-white-50 text-decoration-none">Iniciar sesión</a></li>
+                        <li><a href="views/auth/register.html" class="text-white-50 text-decoration-none">Registrarse</a></li>
+                        <li><a href="views/carrito/ver.html" class="text-white-50 text-decoration-none">Carrito</a></li>
+                        <li><a href="views/pedidos.html" class="text-white-50 text-decoration-none">Mis pedidos</a></li>
+                        <li><a href="views/profile.html" class="text-white-50 text-decoration-none">Mi perfil</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Contacto</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            Av. Los Libros 123, Lima
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-phone me-2"></i>
+                            (01) 123-4567
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-envelope me-2"></i>
+                            info@libreriaonline.com
+                        </li>
+                        <li>
+                            <i class="fas fa-clock me-2"></i>
+                            Lun-Vie: 9am - 6pm
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Libreria Online. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 text-decoration-none me-3">Términos y condiciones</a>
+                    <a href="#" class="text-white-50 text-decoration-none">Política de privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/carrito.js"></script>
+
+    <script>
+    // CÓDIGO PRINCIPAL LIMPIO
+    (function() {
+        'use strict';
+        
+        // Configuración
+        const API_BASE_URL = window.API_BASE_URL || 'http://localhost/Integral/backend';
+        const CART_KEY = window.CART_KEY || 'carrito_libreria';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Iniciando aplicación...');
+            
+            // Inicializar
+            initApp();
+            
+            // Configurar event listeners
+            setupEventListeners();
+        });
+        
+        async function initApp() {
+            try {
+                // 1. Verificar backend
+                await checkBackend();
+                
+                // 2. Cargar datos iniciales
+                await Promise.all([
+                    loadFeaturedProducts(),
+                    loadCategories(),
+                    loadOffers()
+                ]);
+                
+                // 3. Actualizar UI
+                updateUserUI();
+                updateCartUI();
+                
+                console.log('Aplicación lista');
+                
+            } catch (error) {
+                console.error('Error inicializando:', error);
+                showAlert('Error al cargar la aplicación', 'danger');
+            }
+        }
+        
+        async function checkBackend() {
+            console.log('Probando conexión al backend...');
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/api/health');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                
+                const data = await response.json();
+                console.log('Backend funcionando:', data.message);
+                
+            } catch (error) {
+                console.error('Backend no disponible:', error);
+                showAlert('No se pudo conectar al servidor', 'danger');
+                throw error;
+            }
+        }
+        
+        async function loadFeaturedProducts() {
+            console.log('Cargando productos destacados...');
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/api/productos?limite=4');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    renderFeaturedProducts(data.data);
+                    console.log('Productos cargados:', data.data.length);
+                }
+                
+            } catch (error) {
+                console.error('Error cargando productos:', error);
+                document.getElementById('featuredProducts').innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <p class="text-muted">Error cargando productos</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function loadCategories() {
+            console.log('Cargando categorías...');
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/api/productos?limite=50');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    // Extraer categorías únicas
+                    const categories = [...new Set(data.data.map(p => p.categoria || 'General'))];
+                    renderCategories(categories.slice(0, 6));
+                    console.log('Categorías cargadas:', categories.length);
+                }
+                
+            } catch (error) {
+                console.error('Error cargando categorías:', error);
+            }
+        }
+        
+        async function loadOffers() {
+            console.log('Cargando ofertas...');
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/api/productos?limite=6');
+                
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    // Filtrar productos con precio menor a 25 como ofertas
+                    const offers = data.data.filter(p => p.precio < 25).slice(0, 3);
+                    renderOffers(offers);
+                    console.log('Ofertas cargadas:', offers.length);
+                }
+                
+            } catch (error) {
+                console.error('Error cargando ofertas:', error);
+            }
+        }
+        
+        function renderFeaturedProducts(products) {
+            const container = document.getElementById('featuredProducts');
+            if (!container || !products) return;
+            
+            container.innerHTML = products.map(product => `
+                <div class="col-md-3 col-sm-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-img-top bg-light text-center py-4">
+                            <i class="fas fa-book fa-3x text-muted"></i>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">${product.titulo || 'Sin título'}</h6>
+                            <p class="card-text text-muted small">${product.autor || 'Autor desconocido'}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary">S/. ${product.precio || '0.00'}</span>
+                                <button class="btn btn-sm btn-outline-primary" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="views/productos/detalle.html?id=${product.id}" class="btn btn-sm btn-primary w-100">
+                                Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderCategories(categories) {
+            const container = document.getElementById('categoriesGrid');
+            if (!container || !categories) return;
+            
+            const colors = ['primary', 'success', 'warning', 'danger', 'info', 'secondary'];
+            
+            container.innerHTML = categories.map((category, index) => `
+                <div class="col-md-4 col-sm-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center">
+                            <div class="icon-circle bg-${colors[index % colors.length]} mb-3">
+                                <i class="fas fa-book fa-2x text-white"></i>
+                            </div>
+                            <h5 class="card-title">${category}</h5>
+                            <p class="card-text text-muted">Explora nuestra colección.</p>
+                            <a href="views/productos/listar.html?categoria=${encodeURIComponent(category)}" 
+                               class="btn btn-outline-${colors[index % colors.length]}">
+                                Ver libros
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderOffers(offers) {
+            const container = document.getElementById('offersGrid');
+            if (!container || !offers) return;
+            
+            container.innerHTML = offers.map(product => `
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <span class="badge bg-white text-danger me-2">OFERTA</span>
+                            <span>¡Precio especial!</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">${product.titulo || 'Sin título'}</h5>
+                            <p class="card-text">${product.autor || 'Autor desconocido'}</p>
+                            <div class="d-flex align-items-center">
+                                <span class="h4 text-danger me-2">S/. ${product.precio || '0.00'}</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-danger w-100" onclick="addToCart(${product.id})">
+                                <i class="fas fa-bolt me-2"></i>Agregar al carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function updateUserUI() {
+            const userData = localStorage.getItem('user_data');
+            const userName = document.getElementById('userName');
+            const authLinks = document.getElementById('authLinks');
+            const userLinks = document.getElementById('userLinks');
+            const adminLinks = document.getElementById('adminLinks');
+            
+            if (userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    
+                    // Actualizar nombre
+                    if (userName) {
+                        userName.textContent = user.nombre ? user.nombre.split(' ')[0] : 'Usuario';
+                    }
+                    
+                    // Mostrar/ocultar enlaces
+                    if (authLinks) authLinks.classList.add('d-none');
+                    if (userLinks) userLinks.classList.remove('d-none');
+                    
+                    // Si es admin, mostrar enlaces de administración
+                    if (user.perfil === 'admin' && adminLinks) {
+                        adminLinks.classList.remove('d-none');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error parseando user_data:', error);
+                }
+            }
+        }
+        
+        function updateCartUI() {
+            const cartData = localStorage.getItem(CART_KEY);
+            const counter = document.getElementById('cartCounter');
+            
+            if (counter) {
+                let itemCount = 0;
+                
+                if (cartData) {
+                    try {
+                        const cart = JSON.parse(cartData);
+                        itemCount = cart.reduce((total, item) => total + (item.cantidad || 1), 0);
+                    } catch (error) {
+                        console.error('Error parseando carrito:', error);
+                    }
+                }
+                
+                counter.textContent = itemCount;
+                counter.style.display = itemCount > 0 ? 'block' : 'none';
+            }
+        }
+        
+        function addToCart(productId) {
+            console.log('Agregando producto al carrito:', productId);
+            
+            // Obtener carrito actual
+            let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+            
+            // Buscar si ya existe
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.cantidad = (existingItem.cantidad || 1) + 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    cantidad: 1,
+                    fecha: new Date().toISOString()
+                });
+            }
+            
+            // Guardar
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            
+            // Actualizar UI
+            updateCartUI();
+            
+            // Mostrar mensaje
+            showAlert('Producto agregado al carrito', 'success');
+        }
+        
+        function showAlert(message, type = 'info') {
+            // Usar función de utils.js si existe
+            if (window.mostrarAlerta) {
+                window.mostrarAlerta(message, type);
+                return;
+            }
+            
+            // Implementación simple de respaldo
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : 'info'}-circle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 3000);
+        }
+        
+        function setupEventListeners() {
+            // Búsqueda
+            const searchBtn = document.getElementById('searchBtn');
+            const searchInput = document.getElementById('searchInput');
+            
+            if (searchBtn && searchInput) {
+                searchBtn.addEventListener('click', () => {
+                    performSearch();
+                });
+                
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            }
+            
+            // Logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Limpiar datos de sesión
+                    localStorage.removeItem('auth_token');
+                    localStorage.removeItem('user_data');
+                    
+                    // Mostrar mensaje
+                    showAlert('Sesión cerrada exitosamente', 'success');
+                    
+                    // Recargar después de 1 segundo
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000);
+                });
+            }
+            
+            // Scroll suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+        
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                const query = searchInput.value.trim();
+                if (query) {
+                    // Redirigir a la página de productos con la búsqueda
+                    window.location.href = `views/productos/listar.html?busqueda=${encodeURIComponent(query)}`;
+                    
+                    // Mostrar mensaje de búsqueda
+                    if (window.mostrarAlerta) {
+                        window.mostrarAlerta(`Buscando: "${query}"`, 'info');
+                    }
+                } else {
+                    // Si está vacío, ir a la lista normal
+                    window.location.href = `views/productos/listar.html`;
+                }
+            }
+        }
+        
+        // Hacer funciones disponibles globalmente
+        window.addToCart = addToCart;
+        window.showAlert = showAlert;
+        
+    })();
+    </script>
+
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .hero-section .btn-primary {
+            background-color: white;
+            color: #667eea;
+            border: none;
+        }
+        
+        .hero-section .btn-outline-primary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card {
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .social-icons a {
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #0d6efd !important;
+        }
+        
+        #heroImage {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</body>
+</html>

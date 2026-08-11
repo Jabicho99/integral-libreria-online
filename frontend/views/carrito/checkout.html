@@ -1,0 +1,557 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Libreria Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar-container"></div>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-2">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="../../index.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="ver.html">Carrito</a></li>
+                <li class="breadcrumb-item active">Checkout</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- Formulario de enví­o y pago -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <!-- Pasos -->
+                        <div class="steps mb-5">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="step active">
+                                    <div class="step-number">1</div>
+                                    <div class="step-label">Enví­o</div>
+                                </div>
+                                <div class="step-line active"></div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-label">Pago</div>
+                                </div>
+                                <div class="step-line"></div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-label">Confirmación</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulario de enví­o -->
+                        <form id="checkoutForm">
+                            <h5 class="mb-4">
+                                <i class="fas fa-truck me-2"></i>Información de Enví­o
+                            </h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="nombre" class="form-label">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="nombre" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="telefono" class="form-label">Teléfono *</label>
+                                    <input type="tel" class="form-control" id="telefono" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="documento" class="form-label">DNI / RUC *</label>
+                                    <input type="text" class="form-control" id="documento" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="direccion" class="form-label">Dirección completa *</label>
+                                <textarea class="form-control" id="direccion" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="departamento" class="form-label">Departamento *</label>
+                                    <select class="form-select" id="departamento" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="lima">Lima</option>
+                                        <option value="arequipa">Arequipa</option>
+                                        <option value="cuzco">Cuzco</option>
+                                        <option value="trujillo">Trujillo</option>
+                                        <option value="piura">Piura</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="provincia" class="form-label">Provincia *</label>
+                                    <input type="text" class="form-control" id="provincia" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="distrito" class="form-label">Distrito *</label>
+                                    <input type="text" class="form-control" id="distrito" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="instrucciones" class="form-label">Instrucciones especiales</label>
+                                <textarea class="form-control" id="instrucciones" rows="2" placeholder="Ej: Dejar con el portero, no tocar timbre, etc."></textarea>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <h5 class="mb-4">
+                                <i class="fas fa-credit-card me-2"></i>Método de Pago
+                            </h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="metodoPago" id="tarjetaCredito" value="tarjeta" checked>
+                                        <label class="form-check-label" for="tarjetaCredito">
+                                            <i class="far fa-credit-card me-2"></i>Tarjeta de Crédito/Débito
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="metodoPago" id="paypal" value="paypal">
+                                        <label class="form-check-label" for="paypal">
+                                            <i class="fab fa-paypal me-2"></i>PayPal
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="formTarjeta">
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label for="numeroTarjeta" class="form-label">Número de tarjeta *</label>
+                                        <input type="text" class="form-control" id="numeroTarjeta" placeholder="1234 5678 9012 3456">
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="fechaExpiracion" class="form-label">Fecha de expiración *</label>
+                                        <input type="text" class="form-control" id="fechaExpiracion" placeholder="MM/AA">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cvv" class="form-label">CVV *</label>
+                                        <input type="text" class="form-control" id="cvv" placeholder="123">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="nombreTarjeta" class="form-label">Nombre en la tarjeta *</label>
+                                    <input type="text" class="form-control" id="nombreTarjeta" placeholder="Como aparece en la tarjeta">
+                                </div>
+                            </div>
+                            
+                            <div id="messageContainer"></div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <a href="ver.html" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Volver al Carrito
+                    </a>
+                    <button class="btn btn-primary btn-lg" id="procesarPagoBtn">
+                        <span id="procesarPagoText">Procesar Pago</span>
+                        <span id="procesarPagoSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Resumen del pedido -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm sticky-top" style="top: 20px;">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">
+                            <i class="fas fa-receipt me-2"></i>Resumen del Pedido
+                        </h5>
+                        
+                        <div id="resumenCheckout">
+                            <!-- Se carga dinámicamente -->
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="aceptarPoliticas">
+                            <label class="form-check-label small" for="aceptarPoliticas">
+                                He leí­do y acepto la <a href="../../privacidad.html" target="_blank">polí­tica de privacidad</a>
+                            </label>
+                        </div>
+                        
+                        <div class="alert alert-info small">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Al procesar el pago, aceptas nuestros <a href="../../terminos.html" target="_blank">términos y condiciones</a>.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Información de seguridad -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">
+                            <i class="fas fa-shield-alt me-2"></i>Compra Segura
+                        </h6>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2">
+                                <i class="fas fa-lock text-success me-2"></i>
+                                Pago encriptado SSL 256-bit
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-credit-card text-success me-2"></i>
+                                No almacenamos datos de tarjetas
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Garantí­a de devolución de 30 dí­as
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>
+        const API_BASE_URL = 'http://localhost/Integral/backend';
+        let carritoCheckout = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarNavbar();
+            cargarFooter();
+            cargarCarritoCheckout();
+            setupEventListeners();
+            actualizarResumenCheckout();
+        });
+
+        async function cargarNavbar() {
+            await cargarComponente('navbar-container', '../../views/layout/navbar.html');
+        }
+
+        async function cargarFooter() {
+            await cargarComponente('footer-container', '../../views/layout/footer.html');
+        }
+
+        function cargarCarritoCheckout() {
+            try {
+                const checkoutData = localStorage.getItem('carrito_checkout');
+                if (checkoutData) {
+                    const data = JSON.parse(checkoutData);
+                    carritoCheckout = data.items || [];
+                    
+                    // Verificar que el carrito no esté vací­o
+                    if (carritoCheckout.length === 0) {
+                        window.location.href = 'ver.html';
+                    }
+                } else {
+                    window.location.href = 'ver.html';
+                }
+            } catch (error) {
+                console.error('Error cargando checkout:', error);
+                window.location.href = 'ver.html';
+            }
+        }
+
+        function actualizarResumenCheckout() {
+            const subtotal = carritoCheckout.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            const envio = subtotal >= 100 ? 0 : 10;
+            const impuestos = subtotal * 0.18;
+            const total = subtotal + envio + impuestos;
+            
+            document.getElementById('resumenCheckout').innerHTML = `
+                ${carritoCheckout.map(item => `
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <small>${item.titulo} í— ${item.cantidad}</small>
+                        </div>
+                        <small>S/. ${(item.precio * item.cantidad).toFixed(2)}</small>
+                    </div>
+                `).join('')}
+                
+                <hr class="my-3">
+                
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal:</span>
+                    <span>S/. ${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Enví­o:</span>
+                    <span>${envio === 0 ? 'GRATIS' : `S/. ${envio.toFixed(2)}`}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Impuestos (IGV):</span>
+                    <span>S/. ${impuestos.toFixed(2)}</span>
+                </div>
+                <hr class="my-2">
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total:</strong>
+                    <strong class="text-primary">S/. ${total.toFixed(2)}</strong>
+                </div>
+            `;
+        }
+
+        function setupEventListeners() {
+            // Cambiar método de pago
+            document.querySelectorAll('input[name="metodoPago"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const tarjetaForm = document.getElementById('formTarjeta');
+                    if (this.value === 'tarjeta') {
+                        tarjetaForm.style.display = 'block';
+                    } else {
+                        tarjetaForm.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Procesar pago
+            document.getElementById('procesarPagoBtn')?.addEventListener('click', procesarPago);
+            
+            // Cargar datos del usuario si está autenticado
+            cargarDatosUsuario();
+        }
+
+        function cargarDatosUsuario() {
+            const usuario = verificarAutenticacion();
+            if (usuario) {
+                document.getElementById('nombre').value = usuario.nombre || '';
+                document.getElementById('email').value = usuario.email || '';
+            }
+        }
+
+        async function procesarPago() {
+            const form = document.getElementById('checkoutForm');
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+            
+            if (!document.getElementById('aceptarPoliticas').checked) {
+                mostrarAlerta('Debes aceptar la polí­tica de privacidad', 'warning');
+                return;
+            }
+            
+            // Validar método de pago
+            const metodoPago = document.querySelector('input[name="metodoPago"]:checked').value;
+            
+            if (metodoPago === 'tarjeta') {
+                if (!validarTarjeta()) {
+                    return;
+                }
+            }
+            
+            const datosEnvio = {
+                nombre: document.getElementById('nombre').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                telefono: document.getElementById('telefono').value.trim(),
+                documento: document.getElementById('documento').value.trim(),
+                direccion: document.getElementById('direccion').value.trim(),
+                departamento: document.getElementById('departamento').value,
+                provincia: document.getElementById('provincia').value.trim(),
+                distrito: document.getElementById('distrito').value.trim(),
+                instrucciones: document.getElementById('instrucciones').value.trim() || null,
+                metodo_pago: metodoPago
+            };
+            
+            const btn = document.getElementById('procesarPagoBtn');
+            const text = document.getElementById('procesarPagoText');
+            const spinner = document.getElementById('procesarPagoSpinner');
+            
+            btn.disabled = true;
+            text.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            
+            try {
+                const usuario = verificarAutenticacion();
+                const token = usuario ? localStorage.getItem('auth_token') : null;
+                
+                // Calcular total
+                const subtotal = carritoCheckout.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+                const envio = subtotal >= 100 ? 0 : 10;
+                const impuestos = subtotal * 0.18;
+                const total = subtotal + envio + impuestos;
+                
+                const pedidoData = {
+                    direccion_envio: `${datosEnvio.direccion}, ${datosEnvio.distrito}, ${datosEnvio.provincia}, ${datosEnvio.departamento}`,
+                    metodo_pago: datosEnvio.metodo_pago,
+                    total: total,
+                    items: carritoCheckout.map(item => ({
+                        id_producto: item.id,
+                        cantidad: item.cantidad,
+                        precio_unitario: item.precio
+                    })),
+                    notas: datosEnvio.instrucciones
+                };
+                
+                if (usuario) {
+                    // Usuario autenticado: crear pedido en el servidor
+                    const response = await fetch(`${API_BASE_URL}/api/pedidos`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(pedidoData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Limpiar carrito
+                        localStorage.removeItem('carrito_checkout');
+                        localStorage.removeItem('carrito_libreria');
+                        
+                        // Redirigir a confirmación
+                        window.location.href = `../pedidos/confirmacion.html?pedido=${data.id || data.numero_pedido}`;
+                    } else {
+                        throw new Error(data.error || 'Error al procesar el pedido');
+                    }
+                } else {
+                    // Usuario no autenticado: simular pedido
+                    const numeroPedido = 'PED-' + new Date().getTime();
+                    
+                    // Guardar pedido en localStorage
+                    const pedidos = JSON.parse(localStorage.getItem('pedidos_guest') || '[]');
+                    pedidos.push({
+                        ...pedidoData,
+                        id: Date.now(),
+                        numero_pedido: numeroPedido,
+                        fecha_pedido: new Date().toISOString(),
+                        estado: 'pendiente',
+                        cliente: datosEnvio
+                    });
+                    
+                    localStorage.setItem('pedidos_guest', JSON.stringify(pedidos));
+                    
+                    // Limpiar carrito
+                    localStorage.removeItem('carrito_checkout');
+                    localStorage.removeItem('carrito_libreria');
+                    
+                    // Redirigir a confirmación
+                    window.location.href = `../pedidos/confirmacion.html?pedido=${numeroPedido}`;
+                }
+                
+            } catch (error) {
+                mostrarAlertaModal(error.message || 'Error al procesar el pago', 'danger');
+            } finally {
+                btn.disabled = false;
+                text.classList.remove('d-none');
+                spinner.classList.add('d-none');
+            }
+        }
+
+        function validarTarjeta() {
+            const numero = document.getElementById('numeroTarjeta').value.replace(/\s/g, '');
+            const fecha = document.getElementById('fechaExpiracion').value;
+            const cvv = document.getElementById('cvv').value;
+            const nombre = document.getElementById('nombreTarjeta').value.trim();
+            
+            // Validaciones básicas
+            if (!/^\d{16}$/.test(numero)) {
+                mostrarAlerta('Número de tarjeta inválido', 'warning');
+                return false;
+            }
+            
+            if (!/^\d{2}\/\d{2}$/.test(fecha)) {
+                mostrarAlerta('Fecha de expiración inválida (formato MM/AA)', 'warning');
+                return false;
+            }
+            
+            if (!/^\d{3,4}$/.test(cvv)) {
+                mostrarAlerta('CVV inválido', 'warning');
+                return false;
+            }
+            
+            if (!nombre) {
+                mostrarAlerta('Nombre en la tarjeta requerido', 'warning');
+                return false;
+            }
+            
+            return true;
+        }
+    </script>
+    
+    <style>
+        .steps {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: bold;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-number {
+            background-color: #0d6efd;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        
+        .step.active .step-label {
+            color: #0d6efd;
+            font-weight: 500;
+        }
+        
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background-color: #e9ecef;
+            margin: 0 10px;
+            position: relative;
+            top: -20px;
+        }
+        
+        .step-line.active {
+            background-color: #0d6efd;
+        }
+        
+        #formTarjeta {
+            transition: all 0.3s;
+        }
+    </style>
+</body>
+</html>
+

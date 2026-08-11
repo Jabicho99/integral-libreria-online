@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Libreria Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Logo -->
+            <div class="text-center mb-4">
+                <i class="fas fa-book fa-3x text-primary"></i>
+                <h2 class="mt-2">Libreria Online</h2>
+                <p class="text-muted">Inicia sesión en tu cuenta</p>
+            </div>
+            
+            <!-- Formulario Login -->
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope me-2"></i>Email
+                    </label>
+                    <input type="email" class="form-control" id="email" 
+                           placeholder="tu@email.com" required>
+                    <div class="invalid-feedback" id="emailError"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock me-2"></i>Contraseña
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="password" 
+                               placeholder="Tu contraseña" required>
+                        <button class="btn btn-outline-secondary" type="button" 
+                                id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="invalid-feedback" id="passwordError"></div>
+                </div>
+                
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label" for="remember">
+                        Recordarme en este dispositivo
+                    </label>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary" id="loginBtn">
+                        <span id="loginText">Iniciar Sesión</span>
+                        <span id="loginSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-primary" 
+                            onclick="window.location.href='register.html'">
+                        Crear nueva cuenta
+                    </button>
+                    
+                    <button type="button" class="btn btn-link" 
+                            onclick="window.location.href='forgot-password.html'">
+                        ¿Olvidaste tu contraseña?
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Mensajes -->
+            <div id="messageContainer" class="mt-3"></div>
+        </div>
+        
+        <div class="text-center mt-3">
+            <p class="text-muted">
+                &copy; 2024 Libreria Online. 
+                <a href="#" class="text-decoration-none">Términos y condiciones</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script>
+        // Configuración de la API
+        const API_BASE_URL = 'http://localhost/Integral/backend';
+        
+        // Toggle mostrar/ocultar contraseña
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Manejar enví­o del formulario
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Validación básica
+            if (!email || !password) {
+                showMessage('Por favor completa todos los campos', 'danger');
+                return;
+            }
+            
+            // Mostrar loading
+            const loginBtn = document.getElementById('loginBtn');
+            const loginText = document.getElementById('loginText');
+            const loginSpinner = document.getElementById('loginSpinner');
+            
+            loginBtn.disabled = true;
+            loginText.classList.add('d-none');
+            loginSpinner.classList.remove('d-none');
+            
+            try {
+                // Llamar a la API
+                const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Guardar token y datos del usuario
+                    localStorage.setItem('auth_token', data.token);
+                    localStorage.setItem('user_data', JSON.stringify(data.usuario));
+                    
+                    // Si seleccionó "Recordarme", guardar por más tiempo
+                    if (remember) {
+                        localStorage.setItem('remember_me', 'true');
+                    }
+                    
+                    showMessage('¡Inicio de sesión exitoso! Redirigiendo...', 'success');
+                    
+                    // Redirigir según el perfil
+                    setTimeout(() => {
+                        if (data.usuario.perfil === 'admin') {
+                            window.location.href = '../../views/productos/administrar.html';
+                        } else {
+                            window.location.href = '../../views/productos/listar.html';
+                        }
+                    }, 1500);
+                    
+                } else {
+                    showMessage(data.error || 'Error en el inicio de sesión', 'danger');
+                }
+                
+            } catch (error) {
+                showMessage('Error de conexión: ' + error.message, 'danger');
+            } finally {
+                // Restaurar botón
+                loginBtn.disabled = false;
+                loginText.classList.remove('d-none');
+                loginSpinner.classList.add('d-none');
+            }
+        });
+        
+        // Función para mostrar mensajes
+        function showMessage(message, type) {
+            const container = document.getElementById('messageContainer');
+            const alertClass = `alert alert-${type} alert-dismissible fade show`;
+            
+            container.innerHTML = `
+                <div class="${alertClass}" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto-ocultar después de 5 segundos
+            setTimeout(() => {
+                const alert = container.querySelector('.alert');
+                if (alert) {
+                    alert.classList.remove('show');
+                    setTimeout(() => alert.remove(), 150);
+                }
+            }, 5000);
+        }
+        
+        // Verificar si ya hay sesión activa
+        window.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('auth_token');
+            if (token) {
+                // Verificar si el token es válido
+                fetch(`${API_BASE_URL}/api/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Redirigir si ya está autenticado
+                        window.location.href = '../../views/productos/listar.html';
+                    }
+                })
+                .catch(() => {
+                    // Token inválido, limpiar localStorage
+                    localStorage.removeItem('auth_token');
+                    localStorage.removeItem('user_data');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

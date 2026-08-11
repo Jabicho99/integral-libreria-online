@@ -1,0 +1,580 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Productos - Libreria Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar-container"></div>
+
+    <!-- Contenido principal -->
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 col-md-3 bg-light sidebar">
+                <div class="position-sticky pt-3">
+                    <h6 class="sidebar-heading px-3 mt-4 mb-1 text-muted">
+                        <span>Administración</span>
+                    </h6>
+                    <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="administrar.html">
+                                <i class="fas fa-box me-2"></i>Productos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../pedidos/admin.html">
+                                <i class="fas fa-shopping-cart me-2"></i>Pedidos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../usuarios/admin.html">
+                                <i class="fas fa-users me-2"></i>Usuarios
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="fas fa-chart-bar me-2"></i>Reportes
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <div class="col-lg-10 col-md-9 ms-sm-auto px-md-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-box me-2"></i>Administrar Productos
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nuevoProductoModal">
+                            <i class="fas fa-plus me-2"></i>Nuevo Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estadí­sticas -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                            Total Productos
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalProductos">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-box fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                            Con Stock
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="productosConStock">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                            Stock Bajo (<10)
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stockBajo">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-danger shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                            Sin Stock
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="sinStock">0</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-times-circle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de productos -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-table me-2"></i>Lista de Productos
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="productosTable" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Imagen</th>
+                                        <th>Tí­tulo</th>
+                                        <th>Autor</th>
+                                        <th>Categorí­a</th>
+                                        <th>Precio</th>
+                                        <th>Stock</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productosBody">
+                                    <!-- Se carga dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Producto -->
+    <div class="modal fade" id="nuevoProductoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus me-2"></i>Nuevo Producto
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="nuevoProductoForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="titulo" class="form-label">Tí­tulo *</label>
+                                <input type="text" class="form-control" id="titulo" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="autor" class="form-label">Autor</label>
+                                <input type="text" class="form-control" id="autor">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="categoria" class="form-label">Categorí­a</label>
+                                <select class="form-select" id="categoria">
+                                    <option value="Libros">Libros</option>
+                                    <option value="Novela clásica">Novela Clásica</option>
+                                    <option value="Realismo mágico">Realismo Mágico</option>
+                                    <option value="Fantasí­a">Fantasí­a</option>
+                                    <option value="Distopí­a">Distopí­a</option>
+                                    <option value="Romance">Romance</option>
+                                    <option value="Terror">Terror</option>
+                                    <option value="Ficción">Ficción</option>
+                                    <option value="Ciencia ficción">Ciencia Ficción</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editorial" class="form-label">Editorial</label>
+                                <input type="text" class="form-control" id="editorial">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="isbn" class="form-label">ISBN</label>
+                                <input type="text" class="form-control" id="isbn">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="anio_publicacion" class="form-label">Año Publicación</label>
+                                <input type="number" class="form-control" id="anio_publicacion" min="1000" max="2099">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="stock" class="form-label">Stock Inicial</label>
+                                <input type="number" class="form-control" id="stock" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="precio" class="form-label">Precio (S/.) *</label>
+                            <input type="number" step="0.01" class="form-control" id="precio" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="imagen_url" class="form-label">URL de Imagen</label>
+                            <input type="url" class="form-control" id="imagen_url" placeholder="https://ejemplo.com/imagen.jpg">
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcion" rows="3"></textarea>
+                        </div>
+                        <div id="productoMessageContainer"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="guardarProductoBtn">
+                        <span id="guardarProductoText">Guardar Producto</span>
+                        <span id="guardarProductoSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Producto -->
+    <div class="modal fade" id="editarProductoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit me-2"></i>Editar Producto
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editarProductoForm">
+                        <input type="hidden" id="editarId">
+                        <!-- Contenido similar al de nuevo producto -->
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="actualizarProductoBtn">
+                        <span id="actualizarProductoText">Actualizar Producto</span>
+                        <span id="actualizarProductoSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="../../../assets/js/utils.js"></script>
+    <script src="../../../assets/js/auth.js"></script>
+    <script>
+        const API_BASE_URL = 'http://localhost/Integral/backend';
+        let productos = [];
+        let dataTable = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarNavbar();
+            cargarFooter();
+            verificarAdmin();
+            cargarProductos();
+            setupEventListeners();
+        });
+
+        async function cargarNavbar() {
+            await cargarComponente('navbar-container', '../../../views/layout/navbar.html');
+        }
+
+        async function cargarFooter() {
+            await cargarComponente('footer-container', '../../../views/layout/footer.html');
+        }
+
+        function verificarAdmin() {
+            const usuario = verificarAutenticacion();
+            if (!usuario || usuario.perfil !== 'admin') {
+                window.location.href = '../../index.html';
+            }
+        }
+
+        async function cargarProductos() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/api/productos?limite=1000`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    productos = data.data;
+                    renderizarProductos();
+                    actualizarEstadisticas();
+                    
+                    // Inicializar DataTable
+                    if (!dataTable) {
+                        dataTable = $('#productosTable').DataTable({
+                            language: {
+                                url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json'
+                            },
+                            order: [[0, 'desc']]
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando productos:', error);
+                mostrarAlerta('Error al cargar productos', 'danger');
+            }
+        }
+
+        function renderizarProductos() {
+            const tbody = document.getElementById('productosBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = productos.map(producto => `
+                <tr>
+                    <td>${producto.id}</td>
+                    <td>
+                        ${producto.imagen_url ? 
+                            `<img src="${producto.imagen_url}" alt="${producto.titulo}" class="img-thumbnail" style="width: 60px; height: 80px; object-fit: cover;">` :
+                            `<div class="bg-light text-center p-2" style="width: 60px; height: 80px;">
+                                <i class="fas fa-book fa-lg text-muted"></i>
+                            </div>`
+                        }
+                    </td>
+                    <td>${producto.titulo}</td>
+                    <td>${producto.autor || '-'}</td>
+                    <td>
+                        <span class="badge bg-secondary">${producto.categoria || 'General'}</span>
+                    </td>
+                    <td>S/. ${producto.precio.toFixed(2)}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <span class="me-2">${producto.stock}</span>
+                            ${producto.stock === 0 ? 
+                                '<span class="badge bg-danger">Agotado</span>' :
+                                producto.stock <= 10 ? 
+                                '<span class="badge bg-warning">Bajo Stock</span>' :
+                                '<span class="badge bg-success">Disponible</span>'
+                            }
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge ${producto.activo ? 'bg-success' : 'bg-danger'}">
+                            ${producto.activo ? 'Activo' : 'Inactivo'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editarProducto(${producto.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="eliminarProducto(${producto.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function actualizarEstadisticas() {
+            const total = productos.length;
+            const conStock = productos.filter(p => p.stock > 0).length;
+            const stockBajo = productos.filter(p => p.stock > 0 && p.stock <= 10).length;
+            const sinStock = productos.filter(p => p.stock === 0).length;
+            
+            document.getElementById('totalProductos').textContent = total;
+            document.getElementById('productosConStock').textContent = conStock;
+            document.getElementById('stockBajo').textContent = stockBajo;
+            document.getElementById('sinStock').textContent = sinStock;
+        }
+
+        function setupEventListeners() {
+            // Guardar nuevo producto
+            document.getElementById('guardarProductoBtn')?.addEventListener('click', guardarProducto);
+            
+            // Actualizar producto
+            document.getElementById('actualizarProductoBtn')?.addEventListener('click', actualizarProducto);
+        }
+
+        async function guardarProducto() {
+            const form = document.getElementById('nuevoProductoForm');
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+            
+            const producto = {
+                titulo: document.getElementById('titulo').value.trim(),
+                autor: document.getElementById('autor').value.trim() || null,
+                categoria: document.getElementById('categoria').value,
+                editorial: document.getElementById('editorial').value.trim() || null,
+                isbn: document.getElementById('isbn').value.trim() || null,
+                anio_publicacion: document.getElementById('anio_publicacion').value || null,
+                stock: parseInt(document.getElementById('stock').value) || 0,
+                precio: parseFloat(document.getElementById('precio').value),
+                imagen_url: document.getElementById('imagen_url').value.trim() || null,
+                descripcion: document.getElementById('descripcion').value.trim() || null
+            };
+            
+            const btn = document.getElementById('guardarProductoBtn');
+            const text = document.getElementById('guardarProductoText');
+            const spinner = document.getElementById('guardarProductoSpinner');
+            
+            btn.disabled = true;
+            text.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/api/productos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(producto)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('Producto creado exitosamente', 'success');
+                    $('#nuevoProductoModal').modal('hide');
+                    form.reset();
+                    form.classList.remove('was-validated');
+                    cargarProductos();
+                } else {
+                    mostrarAlertaModal(data.error || 'Error al crear producto', 'danger');
+                }
+            } catch (error) {
+                mostrarAlertaModal('Error de conexión', 'danger');
+            } finally {
+                btn.disabled = false;
+                text.classList.remove('d-none');
+                spinner.classList.add('d-none');
+            }
+        }
+
+        async function editarProducto(id) {
+            const producto = productos.find(p => p.id == id);
+            if (!producto) return;
+            
+            // Llenar formulario de edición
+            document.getElementById('editarId').value = producto.id;
+            document.getElementById('editarTitulo').value = producto.titulo;
+            document.getElementById('editarAutor').value = producto.autor || '';
+            document.getElementById('editarCategoria').value = producto.categoria || 'Libros';
+            document.getElementById('editarEditorial').value = producto.editorial || '';
+            document.getElementById('editarIsbn').value = producto.isbn || '';
+            document.getElementById('editarAnio').value = producto.anio_publicacion || '';
+            document.getElementById('editarStock').value = producto.stock;
+            document.getElementById('editarPrecio').value = producto.precio;
+            document.getElementById('editarImagen').value = producto.imagen_url || '';
+            document.getElementById('editarDescripcion').value = producto.descripcion || '';
+            document.getElementById('editarActivo').checked = producto.activo;
+            
+            $('#editarProductoModal').modal('show');
+        }
+
+        async function actualizarProducto() {
+            const id = document.getElementById('editarId').value;
+            const producto = {
+                titulo: document.getElementById('editarTitulo').value.trim(),
+                autor: document.getElementById('editarAutor').value.trim() || null,
+                categoria: document.getElementById('editarCategoria').value,
+                editorial: document.getElementById('editarEditorial').value.trim() || null,
+                isbn: document.getElementById('editarIsbn').value.trim() || null,
+                anio_publicacion: document.getElementById('editarAnio').value || null,
+                stock: parseInt(document.getElementById('editarStock').value) || 0,
+                precio: parseFloat(document.getElementById('editarPrecio').value),
+                imagen_url: document.getElementById('editarImagen').value.trim() || null,
+                descripcion: document.getElementById('editarDescripcion').value.trim() || null,
+                activo: document.getElementById('editarActivo').checked ? 1 : 0
+            };
+            
+            const btn = document.getElementById('actualizarProductoBtn');
+            const text = document.getElementById('actualizarProductoText');
+            const spinner = document.getElementById('actualizarProductoSpinner');
+            
+            btn.disabled = true;
+            text.classList.add('d-none');
+            spinner.classList.remove('d-none');
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/api/productos/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(producto)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('Producto actualizado exitosamente', 'success');
+                    $('#editarProductoModal').modal('hide');
+                    cargarProductos();
+                } else {
+                    mostrarAlertaModal(data.error || 'Error al actualizar producto', 'danger');
+                }
+            } catch (error) {
+                mostrarAlertaModal('Error de conexión', 'danger');
+            } finally {
+                btn.disabled = false;
+                text.classList.remove('d-none');
+                spinner.classList.add('d-none');
+            }
+        }
+
+        async function eliminarProducto(id) {
+            if (!confirm('¿Estás seguro de eliminar este producto? Esta acción no se puede deshacer.')) {
+                return;
+            }
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE_URL}/api/productos/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('Producto eliminado exitosamente', 'success');
+                    cargarProductos();
+                } else {
+                    mostrarAlerta(data.error || 'Error al eliminar producto', 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta('Error de conexión', 'danger');
+            }
+        }
+    </script>
+</body>
+</html>
+

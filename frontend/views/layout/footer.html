@@ -1,0 +1,113 @@
+﻿<footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container">
+        <div class="row">
+            <!-- Logo y descripción -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-book me-2 text-primary"></i>Libreria Online
+                </h5>
+                <p class="text-white-50">
+                    Tu tienda de libros online con la mejor selección de literatura en español. 
+                    Encuentra tus autores favoritos y descubre nuevas lecturas.
+                </p>
+                <div class="social-icons mt-3">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
+            </div>
+
+            <!-- Enlaces rápidos -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">Enlaces</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="../../index.html" class="text-white-50 text-decoration-none">Inicio</a></li>
+                    <li class="mb-2"><a href="../productos/listar.html" class="text-white-50 text-decoration-none">Libros</a></li>
+                    <li class="mb-2"><a href="../productos/listar.html?categoria=ofertas" class="text-white-50 text-decoration-none">Ofertas</a></li>
+                    <li class="mb-2"><a href="../nosotros.html" class="text-white-50 text-decoration-none">Nosotros</a></li>
+                    <li class="mb-2"><a href="../contacto.html" class="text-white-50 text-decoration-none">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Categorías -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">Categorías</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="../productos/listar.html?categoria=Realismo+mágico" class="text-white-50 text-decoration-none">Realismo Mágico</a></li>
+                    <li class="mb-2"><a href="../productos/listar.html?categoria=Novela+clásica" class="text-white-50 text-decoration-none">Novela Clásica</a></li>
+                    <li class="mb-2"><a href="../productos/listar.html?categoria=Fantasía" class="text-white-50 text-decoration-none">Fantasía</a></li>
+                    <li class="mb-2"><a href="../productos/listar.html?categoria=Distopía" class="text-white-50 text-decoration-none">Distopía</a></li>
+                    <li class="mb-2"><a href="../productos/listar.html?categoria=Romance" class="text-white-50 text-decoration-none">Romance</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacto -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <h5 class="fw-bold mb-3">Contacto</h5>
+                <ul class="list-unstyled text-white-50">
+                    <li class="mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                        Av. Libros 123, Lima, Perú
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-phone me-2 text-primary"></i>
+                        (01) 234-5678
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2 text-primary"></i>
+                        info@libreriaonline.com
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-clock me-2 text-primary"></i>
+                        Lun - Vie: 9:00 - 18:00
+                    </li>
+                </ul>
+                <div class="mt-4">
+                    <h6 class="fw-bold mb-2">Suscríbete</h6>
+                    <form id="newsletterForm" class="d-flex">
+                        <input type="email" class="form-control me-2" placeholder="Tu email" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <hr class="bg-secondary">
+
+        <!-- Copyright -->
+        <div class="row pt-3">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-white-50 mb-0">
+                    &copy; 2024 Libreria Online. Todos los derechos reservados.
+                </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="../privacidad.html" class="text-white-50 me-3 text-decoration-none">Política de Privacidad</a>
+                <a href="../terminos.html" class="text-white-50 text-decoration-none">Términos y Condiciones</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Manejar newsletter
+    document.addEventListener('DOMContentLoaded', function() {
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('input[type="email"]');
+                if (emailInput && validarEmail(emailInput.value)) {
+                    // Simular envío
+                    mostrarAlerta('¡Gracias por suscribirte!', 'success');
+                    emailInput.value = '';
+                } else {
+                    mostrarAlerta('Por favor ingresa un email válido', 'warning');
+                }
+            });
+        }
+    });
+</script>

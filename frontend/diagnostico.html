@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnóstico API</title>
+</head>
+<body>
+    <h1>Diagnóstico de API</h1>
+    <div id="resultados"></div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost/Integral/backend';
+        const resultados = document.getElementById('resultados');
+        
+        async function testEndpoint(endpoint) {
+            const url = API_BASE_URL + endpoint;
+            resultados.innerHTML += `<h3>Probando: ${url}</h3>`;
+            
+            try {
+                const response = await fetch(url);
+                const contentType = response.headers.get('content-type');
+                const text = await response.text();
+                
+                resultados.innerHTML += `
+                    <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                    <p><strong>Content-Type:</strong> ${contentType}</p>
+                    <p><strong>¿Es JSON?:</strong> ${contentType && contentType.includes('application/json') ? 'Sí' : 'No'}</p>
+                `;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    try {
+                        const json = JSON.parse(text);
+                        resultados.innerHTML += `<pre>${JSON.stringify(json, null, 2)}</pre>`;
+                    } catch (e) {
+                        resultados.innerHTML += `<p style="color:red">Error parseando JSON: ${e.message}</p>`;
+                    }
+                } else {
+                    resultados.innerHTML += `<p style="color:orange">Respuesta no es JSON:</p><pre>${text.substring(0, 1000)}</pre>`;
+                }
+            } catch (error) {
+                resultados.innerHTML += `<p style="color:red">Error: ${error.message}</p>`;
+            }
+            
+            resultados.innerHTML += '<hr>';
+        }
+        
+        // Probar diferentes endpoints
+        testEndpoint('/');
+        testEndpoint('/api/health');
+        testEndpoint('/api/productos?limite=1');
+        testEndpoint('/api/productos?limite=4&orden=precio&direccion=DESC');
+    </script>
+</body>
+</html>

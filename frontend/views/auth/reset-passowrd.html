@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - Libreria Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Logo y tí­tulo dinámico -->
+            <div class="auth-header">
+                <a href="../../index.html" class="auth-logo">
+                    <i class="fas fa-book"></i>
+                </a>
+                <h1 class="auth-title" id="pageTitle">Recuperar contraseña</h1>
+                <p class="auth-subtitle" id="pageSubtitle">
+                    Ingresa tu email para recibir instrucciones
+                </p>
+            </div>
+
+            <!-- Paso 1: Solicitar email -->
+            <div id="step1">
+                <div class="reset-instructions">
+                    <h6><i class="fas fa-info-circle me-2"></i>¿Qué sucede después?</h6>
+                    <p>Te enviaremos un email con un enlace para restablecer tu contraseña. El enlace será válido por 1 hora.</p>
+                </div>
+
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope me-2"></i>Email de tu cuenta *
+                        </label>
+                        <input type="email" class="form-control" id="email" 
+                               placeholder="tucorreo@ejemplo.com" required>
+                        <div class="invalid-feedback" id="emailError">
+                            Por favor ingresa un email válido.
+                        </div>
+                    </div>
+
+                    <div id="messageContainer" class="mb-3"></div>
+
+                    <button type="submit" class="auth-button" id="requestBtn">
+                        <span id="requestText">Enviar instrucciones</span>
+                        <span id="requestSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+
+                    <div class="auth-footer mt-3">
+                        <a href="login.html" class="text-decoration-none">
+                            <i class="fas fa-arrow-left me-2"></i>Volver a iniciar sesión
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Paso 2: Restablecer contraseña -->
+            <div id="step2" style="display: none;">
+                <div class="reset-instructions">
+                    <h6><i class="fas fa-shield-alt me-2"></i>Seguridad</h6>
+                    <p>Crea una nueva contraseña segura. Te recomendamos usar una combinación de letras, números y sí­mbolos.</p>
+                </div>
+
+                <form id="resetForm">
+                    <input type="hidden" id="resetToken">
+                    
+                    <div class="form-group">
+                        <label for="newPassword" class="form-label">
+                            <i class="fas fa-lock me-2"></i>Nueva contraseña *
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="newPassword" 
+                                   placeholder="Mí­nimo 6 caracteres" required>
+                            <button class="btn btn-outline-secondary password-toggle" 
+                                    type="button" data-target="newPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" id="newPasswordError">
+                            La contraseña debe tener al menos 6 caracteres.
+                        </div>
+                        <div class="form-text">
+                            <small id="passwordStrength"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmNewPassword" class="form-label">
+                            <i class="fas fa-lock me-2"></i>Confirmar nueva contraseña *
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="confirmNewPassword" 
+                                   placeholder="Repite tu contraseña" required>
+                            <button class="btn btn-outline-secondary password-toggle" 
+                                    type="button" data-target="confirmNewPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" id="confirmNewPasswordError">
+                            Las contraseñas no coinciden.
+                        </div>
+                    </div>
+
+                    <div id="resetMessageContainer" class="mb-3"></div>
+
+                    <button type="submit" class="auth-button" id="resetBtn">
+                        <span id="resetText">Restablecer contraseña</span>
+                        <span id="resetSpinner" class="spinner-border spinner-border-sm d-none"></span>
+                    </button>
+
+                    <div class="auth-footer mt-3">
+                        <a href="login.html" class="text-decoration-none">
+                            <i class="fas fa-arrow-left me-2"></i>Volver a iniciar sesión
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Paso 3: Confirmación -->
+            <div id="step3" style="display: none;">
+                <div class="verification-container">
+                    <div class="verification-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="verification-title">¡Contraseña actualizada!</h2>
+                    <p class="verification-message">
+                        Tu contraseña ha sido restablecida exitosamente. Ahora puedes iniciar sesión con tu nueva contraseña.
+                    </p>
+                    <a href="login.html" class="auth-button">
+                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3 text-white">
+            <p class="mb-0">
+                &copy; 2024 Libreria Online. 
+                <a href="#" class="text-white text-decoration-none">Ayuda</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="../../assets/js/utils.js"></script>
+    <script>
+        // Configuración
+        const API_BASE_URL = 'http://localhost/Integral/backend';
+        let currentStep = 1;
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            setupPasswordToggles();
+            checkTokenFromURL();
+            setupForms();
+        });
+
+        // Verificar si hay token en la URL
+        function checkTokenFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            
+            if (token) {
+                document.getElementById('resetToken').value = token;
+                goToStep(2);
+            }
+        }
+
+        // Toggle mostrar/ocultar contraseña
+        function setupPasswordToggles() {
+            document.querySelectorAll('.password-toggle').forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+                    
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+        }
+
+        // Configurar formularios
+        function setupForms() {
+            // Formulario de solicitud
+            document.getElementById('requestForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await requestPasswordReset();
+            });
+
+            // Formulario de restablecimiento
+            document.getElementById('resetForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await resetPassword();
+            });
+
+            // Validación en tiempo real de contraseña
+            const newPasswordInput = document.getElementById('newPassword');
+            const confirmPasswordInput = document.getElementById('confirmNewPassword');
+            
+            if (newPasswordInput && confirmPasswordInput) {
+                newPasswordInput.addEventListener('input', validatePassword);
+                confirmPasswordInput.addEventListener('input', validatePasswordConfirmation);
+            }
+        }
+
+        // Navegar entre pasos
+        function goToStep(step) {
+            currentStep = step;
+            
+            // Ocultar todos los pasos
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'none';
+            
+            // Mostrar paso actual
+            document.getElementById(`step${step}`).style.display = 'block';
+            
+            // Actualizar tí­tulo y subtí­tulo
+            const title = document.getElementById('pageTitle');
+            const subtitle = document.getElementById('pageSubtitle');
+            
+            switch(step) {
+                case 1:
+                    title.textContent = 'Recuperar contraseña';
+                    subtitle.textContent = 'Ingresa tu email para recibir instrucciones';
+                    break;
+                case 2:
+                    title.textContent = 'Nueva contraseña';
+                    subtitle.textContent = 'Crea una nueva contraseña segura';
+                    break;
+                case 3:
+                    title.textContent = '¡Listo!';
+                    subtitle.textContent = 'Tu contraseña ha sido actualizada';
+                    break;
+            }
+        }
+
+        // Solicitar restablecimiento de contraseña
+        async function requestPasswordReset() {
+            const email = document.getElementById('email').value.trim();
+            
+            if (!isValidEmail(email)) {
+                showMessage('Ingresa un email válido', 'danger', 'messageContainer');
+                return;
+            }
+            
+            // Mostrar loading
+            const requestBtn = document.getElementById('requestBtn');
+            const requestText = document.getElementById('requestText');
+            const requestSpinner = document.getElementById('requestSpinner');
+            
+            requestBtn.disabled = true;
+            requestText.classList.add('d-none');
+            requestSpinner.classList.remove('d-none');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage(
+                        'Se han enviado las instrucciones a tu email. Revisa tu bandeja de entrada.',
+                        'success',
+                        'messageContainer'
+                    );
+                    
+                    // Limpiar formulario
+                    document.getElementById('email').value = '';
+                    
+                    // Opcional: auto-redirigir después de 5 segundos
+                    setTimeout(() => {
+                        showMessage('Redirigiendo a login...', 'info', 'messageContainer');
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 2000);
+                    }, 5000);
+                    
+                } else {
+                    showMessage(data.error || 'Error al procesar la solicitud', 'danger', 'messageContainer');
+                }
+                
+            } catch (error) {
+                showMessage('Error de conexión: ' + error.message, 'danger', 'messageContainer');
+            } finally {
+                // Restaurar botón
+                requestBtn.disabled = false;
+                requestText.classList.remove('d-none');
+                requestSpinner.classList.add('d-none');
+            }
+        }
+
+        // Restablecer contraseña
+        async function resetPassword() {
+            const token = document.getElementById('resetToken').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            // Validaciones
+            if (!validatePassword() || !validatePasswordConfirmation()) {
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showMessage('Las contraseñas no coinciden', 'danger', 'resetMessageContainer');
+                return;
+            }
+            
+            // Mostrar loading
+            const resetBtn = document.getElementById('resetBtn');
+            const resetText = document.getElementById('resetText');
+            const resetSpinner = document.getElementById('resetSpinner');
+            
+            resetBtn.disabled = true;
+            resetText.classList.add('d-none');
+            resetSpinner.classList.remove('d-none');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/reset-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        token: token,
+                        password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    goToStep(3);
+                } else {
+                    showMessage(data.error || 'Error al restablecer la contraseña', 'danger', 'resetMessageContainer');
+                }
+                
+            } catch (error) {
+                showMessage('Error de conexión: ' + error.message, 'danger', 'resetMessageContainer');
+            } finally {
+                // Restaurar botón
+                resetBtn.disabled = false;
+                resetText.classList.remove('d-none');
+                resetSpinner.classList.add('d-none');
+            }
+        }
+
+        // Validar contraseña
+        function validatePassword() {
+            const password = document.getElementById('newPassword').value;
+            const strengthText = document.getElementById('passwordStrength');
+            
+            if (!password) {
+                if (strengthText) strengthText.textContent = '';
+                return false;
+            }
+            
+            if (password.length < 6) {
+                document.getElementById('newPassword').classList.add('is-invalid');
+                document.getElementById('newPasswordError').textContent = 
+                    'La contraseña debe tener al menos 6 caracteres';
+                
+                if (strengthText) {
+                    strengthText.textContent = 'Muy débil - Mí­nimo 6 caracteres';
+                    strengthText.className = 'text-danger';
+                }
+                
+                return false;
+            }
+            
+            // Evaluar fortaleza
+            let strength = 1;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            let message = '';
+            let color = '';
+            
+            switch(strength) {
+                case 1:
+                    message = 'Débil';
+                    color = 'text-danger';
+                    break;
+                case 2:
+                    message = 'Regular';
+                    color = 'text-warning';
+                    break;
+                case 3:
+                    message = 'Buena';
+                    color = 'text-info';
+                    break;
+                case 4:
+                    message = 'Fuerte';
+                    color = 'text-success';
+                    break;
+            }
+            
+            if (strengthText) {
+                strengthText.textContent = message;
+                strengthText.className = color;
+            }
+            
+            document.getElementById('newPassword').classList.remove('is-invalid');
+            return true;
+        }
+
+        // Validar confirmación de contraseña
+        function validatePasswordConfirmation() {
+            const password = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            if (!confirmPassword) {
+                return false;
+            }
+            
+            if (password !== confirmPassword) {
+                document.getElementById('confirmNewPassword').classList.add('is-invalid');
+                document.getElementById('confirmNewPasswordError').textContent = 
+                    'Las contraseñas no coinciden';
+                return false;
+            }
+            
+            document.getElementById('confirmNewPassword').classList.remove('is-invalid');
+            return true;
+        }
+
+        // Validar email
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Mostrar mensajes
+        function showMessage(message, type, containerId = 'messageContainer') {
+            const container = document.getElementById(containerId);
+            
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            container.innerHTML = '';
+            container.appendChild(alert);
+            
+            // Auto-ocultar después de 5 segundos (excepto para éxito)
+            if (type !== 'success') {
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.classList.remove('show');
+                        setTimeout(() => alert.remove(), 150);
+                    }
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,113 @@
+﻿<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold text-primary" href="../../index.html">
+            <i class="fas fa-book me-2"></i>Libreria Online
+        </a>
+
+        <!-- Botón para móviles -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Contenido del navbar -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <!-- Navegación principal -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">
+                        <i class="fas fa-home me-1"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-book-open me-1"></i>Libros
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="../productos/listar.html">Todos los libros</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="../productos/listar.html?categoria=Novela+clásica">Novela Clásica</a></li>
+                        <li><a class="dropdown-item" href="../productos/listar.html?categoria=Realismo+mágico">Realismo Mágico</a></li>
+                        <li><a class="dropdown-item" href="../productos/listar.html?categoria=Fantasía">Fantasía</a></li>
+                        <li><a class="dropdown-item" href="../productos/listar.html?categoria=Distopía">Distopía</a></li>
+                        <li><a class="dropdown-item" href="../productos/listar.html?categoria=Romance">Romance</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../productos/listar.html?categoria=Ofertas">
+                        <i class="fas fa-tag me-1"></i>Ofertas
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="../nosotros.html">
+                        <i class="fas fa-info-circle me-1"></i>Nosotros
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../contacto.html">
+                        <i class="fas fa-envelope me-1"></i>Contacto
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Barra de búsqueda -->
+            <form class="d-flex me-3" id="searchForm" role="search">
+                <div class="input-group">
+                    <input class="form-control" type="search" id="searchInput" 
+                           placeholder="Buscar libros..." aria-label="Search">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Acciones de usuario -->
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                <!-- Carrito -->
+                <li class="nav-item">
+                    <a class="nav-link position-relative" href="../carrito/ver.html">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                        <span id="cartCounter" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">
+                            0
+                        </span>
+                    </a>
+                </li>
+                
+                <!-- Login/Register o Perfil -->
+                <li class="nav-item" id="loginBtn" style="display: none;">
+                    <a class="nav-link" href="../auth/login.html">
+                        <i class="fas fa-sign-in-alt me-1"></i>Ingresar
+                    </a>
+                </li>
+                
+                <li class="nav-item" id="registerBtn" style="display: none;">
+                    <a class="nav-link" href="../auth/register.html">
+                        <i class="fas fa-user-plus me-1"></i>Registrarse
+                    </a>
+                </li>
+                
+                <!-- Menú usuario autenticado -->
+                <li class="nav-item dropdown" id="userMenu" style="display: none;">
+                    <!-- Se carga dinámicamente -->
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Configurar búsqueda
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchForm = document.getElementById('searchForm');
+        if (searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput && searchInput.value.trim()) {
+                    window.location.href = `../productos/listar.html?busqueda=${encodeURIComponent(searchInput.value.trim())}`;
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,958 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Libros - Libreria Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar (se cargará dinámicamente) -->
+    <div id="navbar-container"></div>
+
+    <!-- Contenido principal -->
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Sidebar de filtros -->
+            <aside class="col-lg-3 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtros</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Búsqueda -->
+                        <div class="mb-4">
+                            <label for="searchFilter" class="form-label">Buscar</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchFilter" 
+                                       placeholder="Título, autor...">
+                                <button class="btn btn-outline-primary" type="button" id="searchButton">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Categorías -->
+                        <div class="mb-4">
+                            <label class="form-label">Categorías</label>
+                            <div id="categoriesFilter">
+                                <!-- Se cargará dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Rango de precio -->
+                        <div class="mb-4">
+                            <label class="form-label">Precio</label>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="priceMin">S/. 0</span>
+                                <span id="priceMax">S/. 100</span>
+                            </div>
+                            <input type="range" class="form-range" id="priceRange" min="0" max="100" step="5" value="100">
+                            <div class="d-flex justify-content-between mt-2">
+                                <button class="btn btn-sm btn-outline-secondary" id="resetPrice">
+                                    <i class="fas fa-redo me-1"></i>Resetear
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Ordenamiento -->
+                        <div class="mb-4">
+                            <label for="sortBy" class="form-label">Ordenar por</label>
+                            <select class="form-select" id="sortBy">
+                                <option value="fecha_creacion_desc">Más recientes</option>
+                                <option value="precio_asc">Precio: menor a mayor</option>
+                                <option value="precio_desc">Precio: mayor a menor</option>
+                                <option value="titulo_asc">Nombre A-Z</option>
+                                <option value="titulo_desc">Nombre Z-A</option>
+                            </select>
+                        </div>
+
+                        <!-- Stock -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="inStockOnly">
+                                <label class="form-check-label" for="inStockOnly">
+                                    Mostrar solo disponibles
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" id="applyFilters">
+                                <i class="fas fa-check me-2"></i>Aplicar filtros
+                            </button>
+                            <button class="btn btn-outline-secondary" id="clearFilters">
+                                <i class="fas fa-times me-2"></i>Limpiar filtros
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categorías populares -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0"><i class="fas fa-tags me-2"></i>Categorías populares</h6>
+                    </div>
+                    <div class="card-body" id="popularCategories">
+                        <!-- Se cargará dinámicamente -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contenido principal -->
+            <main class="col-lg-9">
+                <!-- Encabezado -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-0">Catálogo de libros</h1>
+                        <p class="text-muted mb-0" id="resultsCount">Cargando productos...</p>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary active" id="viewGrid">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" id="viewList">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productos -->
+                <div id="productsContainer">
+                    <div class="row g-4" id="productsGrid">
+                        <!-- Los productos se cargarán dinámicamente -->
+                    </div>
+                    
+                    <div class="list-group d-none" id="productsList">
+                        <!-- Vista de lista -->
+                    </div>
+                </div>
+
+                <!-- Paginación -->
+                <nav aria-label="Paginación" class="mt-5" id="paginationContainer">
+                    <!-- Se cargará dinámicamente -->
+                </nav>
+
+                <!-- Sin resultados -->
+                <div class="empty-state d-none" id="noResults">
+                    <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
+                    <h4>No se encontraron productos</h4>
+                    <p class="text-muted">Intenta con otros filtros o términos de búsqueda.</p>
+                    <button class="btn btn-primary" id="resetAllFilters">
+                        <i class="fas fa-redo me-2"></i>Limpiar todos los filtros
+                    </button>
+                </div>
+
+                <!-- Loading spinner -->
+                <div class="spinner-container" id="loadingSpinner">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Cargando...</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer (se cargará dinámicamente) -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/carrito.js"></script>
+    
+    <script>
+        // ========== CONFIGURACIÓN ==========
+        // Usar LOCAL_API_URL para evitar conflicto con utils.js
+        const LOCAL_API_URL = window.API_BASE_URL || 'http://localhost/Integral/backend';
+        console.log('🚀 Inicializando aplicación');
+        console.log('🌐 URL de API:', LOCAL_API_URL);
+        
+        let currentView = 'grid'; // 'grid' o 'list'
+        let currentFilters = {
+            pagina: 1,
+            limite: 12,
+            orden: 'fecha_creacion',
+            direccion: 'DESC',
+            busqueda: '',
+            categoria: '',
+            precio_min: 0,
+            precio_max: 100,
+            stock: false
+        };
+        let totalProductos = 0;
+        let categoriasDisponibles = [];
+
+        // ========== INICIALIZACIÓN ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ DOM completamente cargado');
+            console.log('📡 Conectando a:', LOCAL_API_URL);
+            
+            cargarNavbar();
+            cargarFooter();
+            inicializarFiltros();
+            cargarProductos();
+            cargarCategorias();
+            setupEventListeners();
+        });
+
+        // ========== FUNCIONES PRINCIPALES ==========
+        
+        // Cargar navbar
+        async function cargarNavbar() {
+            try {
+                console.log('📋 Cargando navbar...');
+                const response = await fetch('../../views/layout/navbar.html');
+                if (response.ok) {
+                    const html = await response.text();
+                    document.getElementById('navbar-container').innerHTML = html;
+                    console.log('✅ Navbar cargado');
+                } else {
+                    console.error('❌ Error cargando navbar:', response.status);
+                }
+            } catch (error) {
+                console.error('❌ Error cargando navbar:', error);
+            }
+        }
+
+        // Cargar footer
+        async function cargarFooter() {
+            try {
+                console.log('📋 Cargando footer...');
+                const response = await fetch('../../views/layout/footer.html');
+                if (response.ok) {
+                    const html = await response.text();
+                    document.getElementById('footer-container').innerHTML = html;
+                    console.log('✅ Footer cargado');
+                } else {
+                    console.error('❌ Error cargando footer:', response.status);
+                }
+            } catch (error) {
+                console.error('❌ Error cargando footer:', error);
+            }
+        }
+
+        // Inicializar filtros
+        function inicializarFiltros() {
+            console.log('⚙️ Inicializando filtros...');
+            
+            // Leer parámetros de la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            currentFilters.busqueda = urlParams.get('busqueda') || '';
+            currentFilters.categoria = urlParams.get('categoria') || '';
+            
+            if (urlParams.get('pagina')) {
+                currentFilters.pagina = parseInt(urlParams.get('pagina'));
+            }
+            
+            // Actualizar controles
+            if (currentFilters.busqueda) {
+                document.getElementById('searchFilter').value = currentFilters.busqueda;
+            }
+            
+            // Inicializar rango de precio
+            const priceRange = document.getElementById('priceRange');
+            if (priceRange) {
+                priceRange.addEventListener('input', function() {
+                    document.getElementById('priceMax').textContent = `S/. ${this.value}`;
+                    currentFilters.precio_max = parseInt(this.value);
+                });
+                
+                // Set initial value
+                document.getElementById('priceMax').textContent = `S/. ${priceRange.value}`;
+                currentFilters.precio_max = parseInt(priceRange.value);
+            }
+            
+            console.log('✅ Filtros inicializados');
+        }
+
+        // Cargar productos - FUNCIÓN PRINCIPAL CORREGIDA
+        function buscarOfertas(productos) {
+            return productos.filter(producto => {
+                const titulo = producto.titulo?.toLowerCase() || '';
+                const descripcion = producto.descripcion?.toLowerCase() || '';
+                const categoria = producto.categoria?.toLowerCase() || '';
+                
+                return (
+                    titulo.includes('oferta') ||
+                    titulo.includes('promo') ||
+                    titulo.includes('descuento') ||
+                    titulo.includes('especial') ||
+                    descripcion.includes('oferta') ||
+                    descripcion.includes('promoción') ||
+                    descripcion.includes('descuento') ||
+                    categoria.includes('oferta') ||
+                    // Ofertas por precio
+                    producto.precio < 30 ||
+                    // Últimas unidades
+                    producto.stock < 10
+                );
+            });
+        }
+
+        // Modifica cargarProductos() para usar esta función
+        async function cargarProductos() {
+            mostrarLoading(true);
+            
+            try {
+                const params = new URLSearchParams();
+                for (const key in currentFilters) {
+                    if (currentFilters[key] !== '' && currentFilters[key] !== false) {
+                        // CORRECCIÓN: Si es búsqueda de "ofertas", manejarla como categoría
+                        if (key === 'busqueda' && currentFilters[key].toLowerCase() === 'ofertas') {
+                            params.append('categoria', 'Ofertas');
+                        } else if (key !== 'busqueda' || currentFilters[key].toLowerCase() !== 'ofertas') {
+                            params.append(key, currentFilters[key]);
+                        }
+                    }
+                }
+                
+                const url = `${LOCAL_API_URL}/api/productos?${params.toString()}`;
+                console.log('🌐 Cargando desde:', url);
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`Error HTTP! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Si estamos buscando "ofertas" pero no hay categoría Ofertas,
+                    // filtrar en el frontend por precio bajo
+                    if (currentFilters.busqueda.toLowerCase() === 'ofertas' && !data.data.some(p => p.categoria === 'Ofertas')) {
+                        data.data = data.data.filter(producto => producto.precio < 20);
+                    }
+                    
+                    renderizarProductos(data.data);
+                    renderizarPaginacion(data.paginacion);
+                    actualizarContadorResultados(data.paginacion);
+                    console.log(`✅ ${data.data.length} productos cargados con búsqueda: "${currentFilters.busqueda}"`);
+                } else {
+                    mostrarError('Error al cargar los productos: ' + (data.error || ''));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarError('Error de conexión: ' + error.message);
+            } finally {
+                mostrarLoading(false);
+            }
+        }
+
+        // Cargar categorías - FUNCIÓN CORREGIDA
+        async function cargarCategorias() {
+            try {
+                console.log('🏷️ Cargando categorías...');
+                // USAR LOCAL_API_URL
+                const url = `${LOCAL_API_URL}/api/productos?limite=100`;
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`Error HTTP! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Obtener categorías únicas
+                    const categoriasSet = new Set();
+                    data.data.forEach(producto => {
+                        if (producto.categoria) {
+                            categoriasSet.add(producto.categoria);
+                        }
+                    });
+                    
+                    categoriasDisponibles = Array.from(categoriasSet).sort();
+                    renderizarCategorias();
+                    
+                    // Marcar categoría seleccionada
+                    if (currentFilters.categoria) {
+                        setTimeout(() => {
+                            const checkbox = document.querySelector(`input[value="${currentFilters.categoria}"]`);
+                            if (checkbox) {
+                                checkbox.checked = true;
+                            }
+                        }, 100);
+                    }
+                    console.log(`✅ ${categoriasDisponibles.length} categorías cargadas`);
+                }
+            } catch (error) {
+                console.error('❌ Error cargando categorías:', error);
+            }
+        }
+
+        // Renderizar productos
+        function renderizarProductos(productos) {
+            console.log('🎨 Renderizando productos...');
+            const gridContainer = document.getElementById('productsGrid');
+            const listContainer = document.getElementById('productsList');
+            const noResults = document.getElementById('noResults');
+            
+            if (productos.length === 0) {
+                console.log('📭 No hay productos para mostrar');
+                gridContainer.innerHTML = '';
+                listContainer.innerHTML = '';
+                noResults.classList.remove('d-none');
+                return;
+            }
+            
+            noResults.classList.add('d-none');
+            
+            // Vista de grid
+            gridContainer.innerHTML = productos.map(producto => `
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="card product-card shadow-sm h-100">
+                        <div class="product-image">
+                            ${producto.imagen_url ? 
+                                `<img src="${producto.imagen_url}" alt="${producto.titulo}" class="img-fluid">` :
+                                `<i class="fas fa-book fa-4x text-muted"></i>`
+                            }
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-2">
+                                <span class="badge bg-primary">${producto.categoria || 'General'}</span>
+                                ${producto.stock <= 5 && producto.stock > 0 ? 
+                                    `<span class="badge bg-warning ms-1">Últimas unidades</span>` : ''}
+                                ${producto.stock === 0 ? 
+                                    `<span class="badge bg-danger ms-1">Agotado</span>` : ''}
+                            </div>
+                            <h6 class="card-title">${producto.titulo}</h6>
+                            <p class="card-text text-muted small flex-grow-1">
+                                ${producto.autor || 'Autor no especificado'}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <div>
+                                    <span class="h5 text-primary">S/. ${producto.precio}</span>
+                                    <div class="product-rating small">
+                                        ${generarEstrellas(producto.valoracion_promedio || 0)}
+                                        <small class="text-muted ms-1">(${producto.total_valoraciones || 0})</small>
+                                    </div>
+                                </div>
+                                <div>
+                                    ${producto.stock > 0 ? 
+                                        `<button class="btn btn-sm btn-outline-primary" onclick="agregarAlCarrito(${producto.id})">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>` :
+                                        `<button class="btn btn-sm btn-outline-secondary" disabled>
+                                            <i class="fas fa-ban"></i>
+                                        </button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="detalle.html?id=${producto.id}" class="btn btn-sm btn-primary w-100">
+                                <i class="fas fa-eye me-1"></i>Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Vista de lista
+            listContainer.innerHTML = productos.map(producto => `
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <div class="product-image">
+                                ${producto.imagen_url ? 
+                                    `<img src="${producto.imagen_url}" alt="${producto.titulo}" class="img-fluid rounded">` :
+                                    `<i class="fas fa-book fa-3x text-muted"></i>`
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <h6 class="mb-1">${producto.titulo}</h6>
+                            <p class="text-muted small mb-1">${producto.autor || 'Autor no especificado'}</p>
+                            <div class="product-rating small">
+                                ${generarEstrellas(producto.valoracion_promedio || 0)}
+                                <small class="text-muted ms-1">(${producto.total_valoraciones || 0})</small>
+                            </div>
+                            <span class="badge bg-primary">${producto.categoria || 'General'}</span>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="product-stock ${producto.stock > 0 ? 'in-stock' : 'out-of-stock'}">
+                                ${producto.stock > 0 ? 
+                                    `<i class="fas fa-check-circle me-1"></i>${producto.stock} disponibles` :
+                                    '<i class="fas fa-times-circle me-1"></i>Agotado'
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <div class="h5 text-primary mb-2">S/. ${producto.precio}</div>
+                            <div class="btn-group">
+                                <a href="detalle.html?id=${producto.id}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                ${producto.stock > 0 ? 
+                                    `<button class="btn btn-sm btn-outline-success" onclick="agregarAlCarrito(${producto.id})">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>` :
+                                    `<button class="btn btn-sm btn-outline-secondary" disabled>
+                                        <i class="fas fa-ban"></i>
+                                    </button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Mostrar vista actual
+            actualizarVista();
+            console.log('✅ Productos renderizados');
+        }
+
+        // Renderizar categorías
+        function renderizarCategorias() {
+            const container = document.getElementById('categoriesFilter');
+            const popularContainer = document.getElementById('popularCategories');
+            
+            if (!container || !popularContainer) return;
+            
+            // Todas las categorías
+            container.innerHTML = categoriasDisponibles.map(categoria => `
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="categoria" 
+                           id="cat-${categoria.replace(/\s+/g, '-').toLowerCase()}" 
+                           value="${categoria}">
+                    <label class="form-check-label" for="cat-${categoria.replace(/\s+/g, '-').toLowerCase()}">
+                        ${categoria}
+                    </label>
+                </div>
+            `).join('');
+            
+            // Categorías populares (primeras 6)
+            const populares = categoriasDisponibles.slice(0, 6);
+            popularContainer.innerHTML = populares.map(categoria => `
+                <a href="?categoria=${encodeURIComponent(categoria)}" 
+                   class="d-block text-decoration-none mb-2">
+                    <i class="fas fa-book me-2 text-primary"></i>
+                    ${categoria}
+                </a>
+            `).join('');
+        }
+
+        // Renderizar paginación
+        function renderizarPaginacion(paginacion) {
+            const container = document.getElementById('paginationContainer');
+            if (!container) return;
+            
+            if (paginacion.paginas <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let paginasHTML = '';
+            const paginas = paginacion.paginas;
+            const paginaActual = paginacion.pagina;
+            
+            // Botón anterior
+            paginasHTML += `
+                <li class="page-item ${paginaActual === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" data-page="${paginaActual - 1}">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+            `;
+            
+            // Números de página
+            const mostrarPaginas = 5;
+            let inicio = Math.max(1, paginaActual - Math.floor(mostrarPaginas / 2));
+            let fin = Math.min(paginas, inicio + mostrarPaginas - 1);
+            
+            if (fin - inicio + 1 < mostrarPaginas) {
+                inicio = Math.max(1, fin - mostrarPaginas + 1);
+            }
+            
+            for (let i = inicio; i <= fin; i++) {
+                paginasHTML += `
+                    <li class="page-item ${i === paginaActual ? 'active' : ''}">
+                        <a class="page-link" href="#" data-page="${i}">${i}</a>
+                    </li>
+                `;
+            }
+            
+            // Botón siguiente
+            paginasHTML += `
+                <li class="page-item ${paginaActual === paginas ? 'disabled' : ''}">
+                    <a class="page-link" href="#" data-page="${paginaActual + 1}">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+            `;
+            
+            container.innerHTML = `
+                <ul class="pagination justify-content-center">
+                    ${paginasHTML}
+                </ul>
+            `;
+        }
+
+        // ========== EVENT LISTENERS ==========
+        function setupEventListeners() {
+            console.log('🔌 Configurando event listeners...');
+            
+            // Filtros
+            document.getElementById('applyFilters').addEventListener('click', aplicarFiltros);
+            document.getElementById('clearFilters').addEventListener('click', limpiarFiltros);
+            document.getElementById('resetAllFilters').addEventListener('click', limpiarFiltros);
+            document.getElementById('searchButton').addEventListener('click', aplicarFiltros);
+            document.getElementById('searchFilter').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') aplicarFiltros();
+            });
+            
+            // Ordenamiento
+            document.getElementById('sortBy').addEventListener('change', function() {
+                const valor = this.value.split('_');
+                currentFilters.orden = valor[0];
+                currentFilters.direccion = valor[1];
+                aplicarFiltros();
+            });
+            
+            // Stock
+            document.getElementById('inStockOnly').addEventListener('change', function() {
+                currentFilters.stock = this.checked;
+                aplicarFiltros();
+            });
+            
+            // Vista
+            document.getElementById('viewGrid').addEventListener('click', () => cambiarVista('grid'));
+            document.getElementById('viewList').addEventListener('click', () => cambiarVista('list'));
+            
+            // Precio
+            document.getElementById('resetPrice').addEventListener('click', function() {
+                document.getElementById('priceMin').textContent = 'S/. 0';
+                document.getElementById('priceMax').textContent = 'S/. 100';
+                const priceRange = document.getElementById('priceRange');
+                if (priceRange) {
+                    priceRange.value = 100;
+                    currentFilters.precio_max = 100;
+                }
+            });
+            
+            // Delegación de eventos para paginación
+            document.addEventListener('click', function(e) {
+                // Paginación
+                if (e.target.closest('.page-link')) {
+                    e.preventDefault();
+                    const page = e.target.closest('.page-link').getAttribute('data-page');
+                    if (page) {
+                        currentFilters.pagina = parseInt(page);
+                        cargarProductos();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+                
+                // Categorías populares
+                if (e.target.closest('#popularCategories a')) {
+                    e.preventDefault();
+                    const href = e.target.closest('a').getAttribute('href');
+                    const params = new URLSearchParams(href.split('?')[1]);
+                    const categoria = params.get('categoria');
+                    
+                    if (categoria) {
+                        const radio = document.querySelector(`input[value="${categoria}"]`);
+                        if (radio) {
+                            radio.checked = true;
+                        }
+                        currentFilters.categoria = categoria;
+                        currentFilters.pagina = 1;
+                        aplicarFiltros();
+                    }
+                }
+            });
+            
+            console.log('✅ Event listeners configurados');
+        }
+
+        // ========== FUNCIONES DE FILTROS ==========
+        
+        function aplicarFiltros() {
+            console.log('🔍 Aplicando filtros...');
+            currentFilters.pagina = 1;
+            currentFilters.busqueda = document.getElementById('searchFilter').value.trim();
+            
+            // Categoría
+            const categoriaSeleccionada = document.querySelector('input[name="categoria"]:checked');
+            currentFilters.categoria = categoriaSeleccionada ? categoriaSeleccionada.value : '';
+            
+            // Precio
+            const priceRange = document.getElementById('priceRange');
+            if (priceRange) {
+                currentFilters.precio_max = parseInt(priceRange.value);
+            }
+            
+            actualizarURL();
+            cargarProductos();
+        }
+
+        function limpiarFiltros() {
+            console.log('🧹 Limpiando filtros...');
+            document.getElementById('searchFilter').value = '';
+            
+            const categoriaRadios = document.querySelectorAll('input[name="categoria"]');
+            categoriaRadios.forEach(radio => radio.checked = false);
+            
+            document.getElementById('sortBy').value = 'fecha_creacion_desc';
+            document.getElementById('inStockOnly').checked = false;
+            
+            document.getElementById('priceMin').textContent = 'S/. 0';
+            document.getElementById('priceMax').textContent = 'S/. 100';
+            const priceRange = document.getElementById('priceRange');
+            if (priceRange) {
+                priceRange.value = 100;
+            }
+            
+            currentFilters = {
+                pagina: 1,
+                limite: 12,
+                orden: 'fecha_creacion',
+                direccion: 'DESC',
+                busqueda: '',
+                categoria: '',
+                precio_min: 0,
+                precio_max: 100,
+                stock: false
+            };
+            
+            actualizarURL();
+            cargarProductos();
+        }
+
+        function cambiarVista(vista) {
+            currentView = vista;
+            document.getElementById('viewGrid').classList.toggle('active', vista === 'grid');
+            document.getElementById('viewList').classList.toggle('active', vista === 'list');
+            actualizarVista();
+        }
+
+        function actualizarVista() {
+            const gridContainer = document.getElementById('productsGrid');
+            const listContainer = document.getElementById('productsList');
+            
+            if (currentView === 'grid') {
+                gridContainer.classList.remove('d-none');
+                listContainer.classList.add('d-none');
+            } else {
+                gridContainer.classList.add('d-none');
+                listContainer.classList.remove('d-none');
+            }
+        }
+
+        function actualizarURL() {
+            const params = new URLSearchParams();
+            if (currentFilters.busqueda) params.set('busqueda', currentFilters.busqueda);
+            if (currentFilters.categoria) params.set('categoria', currentFilters.categoria);
+            if (currentFilters.pagina > 1) params.set('pagina', currentFilters.pagina);
+            
+            const newURL = params.toString() ? `?${params.toString()}` : 'listar.html';
+            window.history.replaceState({}, '', newURL);
+        }
+
+        // ========== FUNCIONES AUXILIARES ==========
+        
+        function actualizarContadorResultados(paginacion) {
+            const desde = (paginacion.pagina - 1) * paginacion.limite + 1;
+            const hasta = Math.min(paginacion.pagina * paginacion.limite, paginacion.total);
+            const total = paginacion.total;
+            
+            document.getElementById('resultsCount').textContent = 
+                `Mostrando ${desde}-${hasta} de ${total} productos`;
+        }
+
+        function generarEstrellas(puntuacion) {
+            let estrellas = '';
+            const puntuacionRedondeada = Math.round(puntuacion * 2) / 2;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= puntuacionRedondeada) {
+                    estrellas += '<i class="fas fa-star"></i>';
+                } else if (i - 0.5 === puntuacionRedondeada) {
+                    estrellas += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    estrellas += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return estrellas;
+        }
+
+        function mostrarLoading(mostrar) {
+            const spinner = document.getElementById('loadingSpinner');
+            const container = document.getElementById('productsContainer');
+            
+            if (mostrar) {
+                spinner.classList.remove('d-none');
+                if (container) container.style.opacity = '0.5';
+            } else {
+                spinner.classList.add('d-none');
+                if (container) container.style.opacity = '1';
+            }
+        }
+
+        function mostrarError(mensaje) {
+            const container = document.getElementById('productsContainer');
+            if (container) {
+                container.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        ${mensaje}
+                        <button class="btn btn-sm btn-outline-danger ms-3" onclick="cargarProductos()">
+                            Reintentar
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // ========== FUNCIONES GLOBALES ==========
+        
+        async function agregarAlCarrito(idProducto) {
+            console.log(`🛒 Agregando producto ${idProducto} al carrito`);
+            const token = localStorage.getItem('auth_token');
+            
+            if (!token) {
+                const carritoLocal = JSON.parse(localStorage.getItem('carrito_libreria') || '[]');
+                const productoExistente = carritoLocal.find(item => item.id === idProducto);
+                
+                if (productoExistente) {
+                    productoExistente.cantidad += 1;
+                } else {
+                    try {
+                        // USAR LOCAL_API_URL
+                        const response = await fetch(`${LOCAL_API_URL}/api/productos/${idProducto}`);
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            carritoLocal.push({
+                                id: idProducto,
+                                cantidad: 1,
+                                titulo: data.data.titulo,
+                                precio: data.data.precio,
+                                imagen: data.data.imagen_url || null
+                            });
+                        }
+                    } catch (error) {
+                        console.error('❌ Error obteniendo producto:', error);
+                    }
+                }
+                
+                localStorage.setItem('carrito_libreria', JSON.stringify(carritoLocal));
+                mostrarAlerta('Producto agregado al carrito', 'success');
+                return;
+            }
+            
+            try {
+                // USAR LOCAL_API_URL
+                const response = await fetch(`${LOCAL_API_URL}/api/carrito`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        id_producto: idProducto,
+                        cantidad: 1
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('Producto agregado al carrito', 'success');
+                } else {
+                    mostrarAlerta(data.error || 'Error al agregar al carrito', 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta('Error de conexión', 'danger');
+            }
+        }
+
+        function mostrarAlerta(mensaje, tipo) {
+            const alerta = document.createElement('div');
+            alerta.className = `alert alert-${tipo} alert-dismissible fade show position-fixed`;
+            alerta.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alerta.innerHTML = `
+                ${mensaje}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alerta);
+            
+            setTimeout(() => {
+                if (alerta.parentNode) {
+                    alerta.classList.remove('show');
+                    setTimeout(() => alerta.remove(), 150);
+                }
+            }, 3000);
+        }
+
+        // ========== EXPORTAR FUNCIONES GLOBALES ==========
+        window.agregarAlCarrito = agregarAlCarrito;
+        window.mostrarAlerta = mostrarAlerta;
+        window.cargarProductos = cargarProductos;
+        window.renderizarProductos = renderizarProductos;
+        window.debugApp = {
+            API_URL: LOCAL_API_URL,
+            filters: currentFilters,
+            reloadProducts: cargarProductos,
+            clearFilters: limpiarFiltros
+        };
+        
+        console.log('🎉 Aplicación completamente inicializada');
+        console.log('💡 Usa debugApp en la consola para debugging');
+    </script>
+
+    <style>
+        .product-card .card-footer {
+            border-top: 1px solid rgba(0,0,0,.125);
+            background-color: rgba(0,0,0,.03);
+        }
+        
+        .list-group-item {
+            transition: all 0.3s ease;
+        }
+        
+        .list-group-item:hover {
+            background-color: rgba(78, 115, 223, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .page-link {
+            color: var(--primary-color);
+        }
+        
+        .page-link:hover {
+            color: var(--primary-color);
+            background-color: rgba(78, 115, 223, 0.1);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+    </style>
+</body>
+</html>
